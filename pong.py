@@ -8,7 +8,9 @@ WHITE = (255, 255, 255)
 
 # game constants
 FPS = 60
-WIDTH, HEIGHT = 900, 600
+WIDTH, HEIGHT = 1800, 1200
+X_SPEED = WIDTH / 350
+Y_SPEED = HEIGHT / 350
 TOP, BOTTOM = 0, HEIGHT
 LEFT, RIGHT = 0, WIDTH
 MID_HEIGHT = HEIGHT // 2
@@ -18,6 +20,9 @@ MID_WIDTH = WIDTH // 2
 window = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Knight's Pong")
 
+center_image = pygame.image.load("images/knight.png")
+center_image.set_alpha(128)
+center_image_rect = center_image.get_rect(center=(MID_WIDTH, MID_HEIGHT))
 
 class Scoreboard:
     def __init__(self):
@@ -35,12 +40,12 @@ class Scoreboard:
 
 class Ball:
     def __init__(self):
-        self.radius = 10
+        self.radius = 15
         self.starting_x = MID_WIDTH
         self.starting_y = MID_HEIGHT
-        self.starting_x_speed = 3.5
+        self.starting_x_speed = X_SPEED
         self.x_speed = self.starting_x_speed
-        self.starting_y_speed = 1.5
+        self.starting_y_speed = Y_SPEED
         self.y_speed = self.starting_y_speed
         self.x_direction = 1
         self.y_direction = 1
@@ -91,7 +96,7 @@ class Ball:
 class Paddle:
     def __init__(self, side, up_key, down_key):
         self.width = 20
-        self.height = 120
+        self.height = 150
         self.padding = 10
         self.border_radius = 7
         self.side = side
@@ -133,6 +138,7 @@ class Paddle:
 
 def render(scoreboard, ball, left_paddle, right_paddle):
     window.fill(WHITE)
+    window.blit(center_image, center_image_rect)
     scoreboard.draw(window, left_paddle.score, right_paddle.score)
     ball.draw(window)
     left_paddle.draw(window)
